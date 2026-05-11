@@ -20,7 +20,7 @@ app.use('/api/sensor', sensorRoutes);
 app.use('/api/kullanici', kullaniciRoutes);
 
 // Sunucuyu Başlatma
-const PORT = 5000;
+const PORT = 5001;
 app.listen(PORT, () => {
     console.log(`🚀 Garson (Backend) ${PORT} portunda servise başladı!`);
 });
