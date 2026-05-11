@@ -1,27 +1,26 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Gelen JSON verilerini okuyabilmek için gerekli ayar
 app.use(express.json());
 
-// Kapıları (Routes) Tanımlama
-const kullaniciRoutes = require('./routes/kullaniciRoutes');
-const sensorRoutes = require('./routes/sensorRoutes');
-
-app.use('/api/kullanici', kullaniciRoutes);
-app.use('/api/sensor', sensorRoutes);
-
-// Veritabanı Bağlantısı
+// MongoDB Atlas Bağlantısı
 mongoose.connect(process.env.MONGODB_URI)
-    .then(() => console.log('✅ MongoDB Mutfağı Hazır!'))
-    .catch((err) => console.log('❌ Mutfakta Yangın Var:', err));
+  .then(() => console.log("✅ Veritabanı (Atlas) Bağlantısı Başarılı!"))
+  .catch((err) => console.log("❌ Veritabanı Bağlantı Hatası: ", err));
 
-const PORT = process.env.PORT || 5000;
+// Kapıları (Routes) Tanımlama
+const sensorRoutes = require('./routes/sensorRoutes');
+const kullaniciRoutes = require('./routes/kullaniciRoutes');
+
+app.use('/api/sensor', sensorRoutes);
+app.use('/api/kullanici', kullaniciRoutes);
+
+// Sunucuyu Başlatma
+const PORT = 5000;
 app.listen(PORT, () => {
     console.log(`🚀 Garson (Backend) ${PORT} portunda servise başladı!`);
 });
