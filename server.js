@@ -9,6 +9,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Kapıları (Routes) Tanımlama
+const kullaniciRoutes = require('./routes/kullaniciRoutes');
+const sensorRoutes = require('./routes/sensorRoutes');
+
+app.use('/api/kullanici', kullaniciRoutes);
+app.use('/api/sensor', sensorRoutes);
+
 // Veritabanı Bağlantısı
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log('✅ MongoDB Mutfağı Hazır!'))
